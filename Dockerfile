@@ -79,5 +79,7 @@ RUN uv venv && \
 ENV HERMES_WEB_DIST=/opt/hermes/hermes_cli/web_dist
 ENV HERMES_HOME=/opt/data
 ENV PATH="/opt/data/.local/bin:${PATH}"
-VOLUME [ "/opt/data" ]
+# NOTE: no VOLUME instruction here — Railway rejects Dockerfile VOLUME
+# (build failed since 25 May 2026). Attach a Railway Volume to /opt/data
+# in the Railway dashboard if /opt/data needs to persist.
 ENTRYPOINT [ "/usr/bin/tini", "-g", "--", "/opt/hermes/docker/entrypoint.sh" ]
